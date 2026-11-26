@@ -62,8 +62,8 @@ const amtOf = v => Math.round(10 * Math.pow(10, v / 100 * 4)); // $10 .. $100,00
 function rate() {
   const side = PAD ? PAD.feePct : PLAN.side, cside = PAD ? PAD.creatorFeePct : PLAN.side;
   $('#rateChip').className = 'chip' + (PAD ? ' live' : '');
-  $('#rateTxt').textContent = PAD ? `${side}% + ${cside}% on-chain` : `planned ${PLAN.side}% + ${PLAN.side}%`;
-  $('#rateNote').textContent = PAD ? 'Read from Aura\'s launchpad account on Solana just now.' : `Planned: ${PLAN.side}% to each side. The exact rate is read from the chain once the launchpad is live.`;
+  $('#rateTxt').textContent = PAD ? `${side}% + ${cside}% on-chain` : `${PLAN.side}% + ${PLAN.side}%`;
+  $('#rateNote').textContent = PAD ? 'Read from Aura\'s launchpad account on Solana just now.' : `${PLAN.side}% to each side of every trade.`;
   calc();
 }
 function calc() {
@@ -158,7 +158,7 @@ async function loadMe() {
     $('#afkChip').className = 'chip live'; $('#afkState').textContent = short(W.pk);
     const got = m.received ? m.received.sol : 0; $('#afkCtr').classList.remove('empty'); countTo($('#afkCtr'), got, v => num(v, 4) + ' ');
     setTimeout(() => { const el = $('#afkCtr'); if (el && !el.querySelector('small')) el.insertAdjacentHTML('beforeend', '<small>SOL</small>'); }, 1500);
-    $('#afkBal').textContent = m.aura == null ? 'not live yet' : num(m.aura, 2);
+    $('#afkBal').textContent = m.aura == null ? '—' : num(m.aura, 2);
     $('#afkShare').textContent = m.sharePct == null ? '—' : m.sharePct.toFixed(4) + '%';
     $('#afkLast').textContent = m.received && m.received.last ? ago(m.received.last) : 'none yet';
     SHARE = m.sharePct || 0; $('#afkBar').style.setProperty('--w', clamp(Math.sqrt(SHARE / 100)) * 100 + '%');
@@ -173,7 +173,7 @@ onWallet(() => loadMe());
 async function loadCoins() {
   try {
     const j = await api('coins');
-    if (!j.open) { $('#coins').innerHTML = '<div class="empty"><b>The launchpad opens at launch.</b>The first coin launched on Aura starts the stream. It could be yours.</div>'; return; }
+    if (!j.open) { $('#coins').innerHTML = '<div class="empty"><b>No launches yet.</b>The first coin launched on Aura starts the stream. It could be yours.</div>'; return; }
     $('#coins').innerHTML = j.coins.length ? j.coins.slice(0, 9).map(coinCard).join('') : '<div class="empty"><b>No launches yet.</b>The first coin launched on Aura starts the stream. It could be yours.</div>';
   } catch (e) { $('#coins').innerHTML = `<div class="empty"><b>Raydium's launch index is not answering.</b>${esc(e.message)}. It retries on its own.</div>`; }
 }
@@ -211,7 +211,7 @@ async function loadProof() {
   const rows = [
     ['Aura launchpad (LaunchLab platform)', c.pad], ['Holders\' fee vault', p && p.exists ? p.vault : null], ['$AURA mint', c.mint], ['Payout wallet', c.payout || (p && p.exists ? p.claimWallet : null)], ['Every Aura transaction is tagged with', c.tag],
   ];
-  $('#proofs').innerHTML = rows.map(([k, v]) => `<div class="card pf rv in"><div style="min-width:0"><span>${esc(k)}</span><b>${v ? esc(v) : '<span class="faint">set at launch</span>'}</b></div>${v ? `<a class="btn btn-g btn-s" href="${solscan(v, 'account')}" target="_blank" rel="noopener">Solscan ↗</a>` : ''}</div>`).join('');
+  $('#proofs').innerHTML = rows.filter(([, v]) => v).map(([k, v]) => `<div class="card pf rv in"><div style="min-width:0"><span>${esc(k)}</span><b>${esc(v)}</b></div>${v ? `<a class="btn btn-g btn-s" href="${solscan(v, 'account')}" target="_blank" rel="noopener">Solscan ↗</a>` : ''}</div>`).join('');
   if (p && p.exists) { PAD = p; rate(); }
 }
 

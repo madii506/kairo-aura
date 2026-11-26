@@ -27,19 +27,19 @@ function launch() {
   $('#lX').addEventListener('input', e => { const v = e.target.value.replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, ''); if (v !== e.target.value) e.target.value = v; });
   $('#lImg').addEventListener('input', () => { if (link()) $$('#lPres button').forEach(x => x.classList.remove('on')); else $$('#lPres button').forEach(x => x.classList.toggle('on', x.dataset.i === img)); });
   ['lName', 'lSym', 'lImg'].forEach(id => $('#' + id).addEventListener('input', paint)); paint();
-  const label = () => { go.disabled = !open; go.textContent = !open ? 'Opens at launch' : W.pk ? 'Launch' : 'Connect a wallet'; };
+  const label = () => { go.disabled = false; go.textContent = W.pk ? 'Launch' : 'Connect a wallet'; };
   onWallet(label);
   config().then(async c => {
-    if (!c.pad) { label(); say(msg, 'Aura’s launchpad opens at launch. The form is ready for it.'); return; }
+    if (!c.pad) { label(); return; }
     try {
-      const p = await api('pad'); if (!p.exists) { say(msg, 'Aura’s launchpad is not on-chain yet.'); return; }
+      const p = await api('pad'); if (!p.exists) return;
       open = true; label(); say(msg, '');
       $('#lFee').textContent = `${num(p.creatorFeePct, 3)}% + ${num(p.feePct, 3)}%`; $('#lRate').textContent = 'Live from Aura’s launchpad on Raydium.';
       $('#lLp').textContent = p.lp.burn ? `${num(p.lp.burn, 1)}% burned, the rest locked and split` : 'locked, half yours';
     } catch (e) { say(msg, 'Could not read Aura’s launchpad: ' + esc(e.message), 'err'); }
   });
   $('#lf').addEventListener('submit', async e => {
-    e.preventDefault(); if (!open) return; if (!W.pk) return connect();
+    e.preventDefault(); if (!open) return say(msg, 'Launching isn’t switched on yet. Check back soon.'); if (!W.pk) return connect();
     const name = $('#lName').value.trim(), symbol = $('#lSym').value.trim(), buy = val('lBuy') || 0;
     if (name.length < 2) return say(msg, 'Give your coin a name.', 'err');
     if (symbol.length < 2) return say(msg, 'Give it a ticker, 2 to 10 letters.', 'err');
@@ -69,7 +69,7 @@ function coins() {
   const load = async () => {
     try {
       const j = await api('coins');
-      if (!j.open) { grid.innerHTML = '<div class="empty"><b>The launchpad opens at launch.</b>Every coin launched on Aura shows up here, live from Raydium.</div>'; return; }
+      if (!j.open) { all = []; draw(); return; }
       all = j.coins; draw();
     } catch (e) { if (!all) grid.innerHTML = `<div class="empty"><b>Raydium’s launch index is not answering.</b>${esc(e.message)}. It retries on its own.</div>`; }
   };
@@ -168,7 +168,6 @@ function rewards() {
       countTo($('#rRounds'), s.paid ? s.paid.rounds : null);
       countTo($('#rHolders'), s.aura ? s.aura.holders : null);
       $('#rLast').textContent = s.paid ? (s.paid.last ? 'last ' + ago(s.paid.last) : 'none yet') : '—';
-      if (!s.open) $('#rVault').nextElementSibling.textContent = 'opens at launch';
     } catch { }
   };
   const loadRounds = async () => {
@@ -193,7 +192,7 @@ function rewards() {
     mBtn.textContent = 'Refresh';
     try {
       const m = await api('me', 'wallet=' + W.pk);
-      $('#mBal').textContent = m.aura == null ? 'opens at launch' : num(m.aura, 0) + ' $AURA';
+      $('#mBal').textContent = m.aura == null ? '—' : num(m.aura, 0) + ' $AURA';
       $('#mShare').textContent = m.sharePct == null ? '—' : num(m.sharePct, 4) + '%';
       $('#mGot').textContent = m.received ? sol(m.received.sol, 4) : '—';
       $('#mLast').textContent = m.received && m.received.last ? ago(m.received.last) : 'not yet';
