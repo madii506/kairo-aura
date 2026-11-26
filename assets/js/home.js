@@ -3,7 +3,7 @@ import { $, $$, RM, DPR, esc, short, clamp, usd, sol, num, ago, solscan, api, bo
 
 $$('.split').forEach(splitText);
 boot();
-$$('#h1 .ch').forEach((c, i) => { c.style.transitionDelay = (.08 + i * .11) + 's'; c.style.transitionDuration = '1.1s'; }); // the name rises letter by letter
+$$('#h1 .ch').forEach((c, i) => { c.style.setProperty('--d', (.12 + i * .26).toFixed(2) + 's'); c.style.setProperty('--f', [7.3, 5.1, 3.3, 8.9][i % 4] + 's'); }); // each letter of the sign lights on its own, then hums
 
 // ---------------------------------------------------------------- a canvas that only draws while it's on screen
 function stage(cv, draw, opt = {}) {
