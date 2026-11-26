@@ -381,12 +381,16 @@ html.intro #intro{display:block;position:fixed;inset:0;z-index:300;background:#0
 .brand{position:relative}
 .brand::before{content:"";position:absolute;left:-5px;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:1px dashed rgba(106,211,255,.5);animation:spin 16s linear infinite;pointer-events:none}
 @media (prefers-reduced-motion:reduce){::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation:none!important}.btn-p::before{display:none}}
-/* ---------- the name in the hero ---------- */
-.hero h1.name{font:400 clamp(124px,21vw,300px)/.86 Serif;letter-spacing:-.035em;margin:0;padding:0 .05em}
-.hero h1.name .ch{background:linear-gradient(180deg,#fff 18%,var(--sky2) 62%,rgba(106,211,255,.4));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
 .hero .subh{font:500 clamp(16px,1.35vw,19px) Text;color:var(--dim);margin:20px auto 0;max-width:none;letter-spacing:.005em;text-wrap:balance}
 /* ---------- the fuller navigation ---------- */
 .top .hcta{height:38px;padding:0 16px;font-size:13.5px;box-shadow:0 8px 28px rgba(106,211,255,.22)}
 @media (max-width:1180px){.top .hcta{display:none}}
 @media (max-width:1000px){.nav a{padding:7px 10px;font-size:13.5px}}
 @media (max-height:700px){.sheet a{font-size:32px}}
+/* ---------- the name in the hero: a neon sign that lights letter by letter, then hums ---------- */
+@font-face{font-family:Neon;src:url(/assets/fonts/neon.woff2) format('woff2');font-display:swap}
+.hero h1.name{font:400 clamp(96px,15.5vw,228px)/.98 Neon,Disp,sans-serif;letter-spacing:.012em;margin:0;padding:0 .04em;--glow:0 0 3px rgba(205,242,255,.95),0 0 14px rgba(106,211,255,.85),0 0 40px rgba(106,211,255,.55),0 0 90px rgba(42,143,216,.42)}
+.hero h1.name .ch,.hero h1.name.in .ch{opacity:1;transform:none;filter:none;transition:none;color:rgba(150,210,255,.13);text-shadow:none}
+.hero h1.name.in .ch{color:#effaff;text-shadow:var(--glow);animation:ignite 1.25s steps(1,end) var(--d,0s) both,hum var(--f,6s) linear calc(var(--d,0s) + 1.35s) infinite}
+@keyframes ignite{0%,9%,18%,31%,46%{color:rgba(150,210,255,.13);text-shadow:none}6%,14%,25%,39%,58%,100%{color:#effaff;text-shadow:var(--glow)}}
+@keyframes hum{0%,40%,44%,47%,79%,82%,100%{opacity:1}41%{opacity:.2}45.5%{opacity:.5}80.5%{opacity:.68}}
