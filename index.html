@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KAIRO AURA</title>
+<meta name="description" content="A launchpad on Raydium that pays its holders. Half of every coin's fees go to its creator, half to $AURA holders, on the curve and after graduation. Built on Raydium LaunchLab.">
+<meta name="theme-color" content="#040914">
+<meta property="og:title" content="KAIRO AURA">
+<meta property="og:description" content="A launchpad on Raydium that pays its holders. Half of every coin's fees go to $AURA holders, every hour.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="/assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/disp-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif-it.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/js/pre.js"></script>
+<link rel="stylesheet" href="/assets/css/a.css?v=1">
+</head>
+<body class="home">
+<div id="intro" aria-hidden="true"><canvas></canvas></div>
+<!-- header -->
+<div class="prog"></div>
+<canvas id="field"></canvas><div class="grain"></div><div class="cursor"></div>
+<header class="top">
+  <a class="brand" href="/" aria-label="Aura home"><svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><mask id="hm"><rect width="1000" height="1000" fill="#fff"/><rect y="520" width="1000" height="30" fill="#000"/></mask></defs><circle cx="500" cy="500" r="500" fill="#6ad3ff"/><path d="M268 734 L400 734 L500 454 L600 734 L732 734 L534 286 L466 286 Z" fill="#07142e" stroke="#07142e" stroke-width="18" stroke-linejoin="round" mask="url(#hm)"/></svg><b>aura</b></a>
+  <nav class="nav" aria-label="Main"><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/rewards">Rewards</a><a href="/#split">How it works</a><a href="/#proof">Proof</a><a href="/#faq">FAQ</a><a href="/docs">Docs</a></nav>
+  <div class="tr"><a class="btn btn-p btn-s hcta" href="/launch">Launch a coin</a><button class="wbtn" id="wbtn" type="button"><i></i><span class="t">Connect</span></button><button class="menu" type="button" aria-label="Open the menu"><span></span></button></div>
+</header>
+<div class="sheet"><button class="x" type="button" aria-label="Close the menu">×</button><a href="/">Home</a><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/rewards">Rewards</a><a href="/#split">How it works</a><a href="/#proof">Proof</a><a href="/#faq">FAQ</a><a href="/docs">Docs</a></div>
+<!-- /header -->
+<main>
+  <!-- hero -->
+  <section class="hero" id="hero">
+    <canvas id="halo"></canvas>
+    <div class="in">
+      <h1 class="split name" id="h1">Aura</h1>
+      <p class="subh rv d2">A launchpad on Raydium that pays its holders.</p>
+      <div class="cta rv d3"><a class="btn btn-p" href="/launch">Launch a coin <span class="ar">→</span></a><a class="btn btn-g" href="#split">See the split</a></div>
+      <div class="stats rv d4" id="stats">
+        <div class="stat"><span>Coins launched</span><b id="sCoins">—</b><small id="sCoinsN">opens at launch</small></div>
+        <div class="stat"><span>Graduated</span><b id="sGrad">—</b><small>still paying, forever</small></div>
+        <div class="stat"><span>Paid to holders</span><b id="sPaid">—</b><small id="sPaidN">every hour</small></div>
+        <div class="stat"><span>$AURA holders</span><b id="sHold">—</b><small>real wallets only</small></div>
+      </div>
+    </div>
+    <div class="scrollcue" aria-hidden="true"></div>
+  </section>
+
+  <div class="marq" aria-hidden="true"><div><span>half to the creator</span><span><em>half to holders</em></span><span>on the curve</span><span><em>after graduation</em></span><span>every hour</span><span><em>forever</em></span><span>half to the creator</span><span><em>half to holders</em></span><span>on the curve</span><span><em>after graduation</em></span><span>every hour</span><span><em>forever</em></span></div></div>
+
+  <!-- 01 the split -->
+  <section class="band" id="split">
+    <div class="wrap grid2">
+      <div>
+        <div class="eyebrow rv"><b>01</b> The split</div>
+        <h2 class="split">Every trade pays <em>twice.</em></h2>
+        <p class="lead rv">Every coin launched on Aura charges the same fee on every buy and sell, split down the middle by Raydium itself. <b>Half lands in the creator's vault. Half lands in Aura's, and goes out to $AURA holders every hour.</b> No promises in a tweet: the split is written into the launchpad on-chain.</p>
+        <p class="lead rv d1" style="font-size:15px">Drag the trade size and watch where the fee goes.</p>
+      </div>
+      <div class="card glow calc rv d2 spot">
+        <div class="row"><span class="dim">A trade of</span><span class="chip" id="rateChip"><i></i><span id="rateTxt">planned rate</span></span></div>
+        <div class="big" id="tradeAmt">$1,000</div>
+        <input class="range" id="trade" type="range" min="0" max="100" value="50" aria-label="Trade size">
+        <div class="ticks"><span>$10</span><span>$1K</span><span>$100K</span></div>
+        <canvas id="splitCv"></canvas>
+        <div class="halves"><div class="half"><span>To the creator</span><b id="toC">$5.00</b></div><div class="half h"><span>To $AURA holders</span><b id="toH">$5.00</b></div></div>
+        <p class="note" id="rateNote">Planned: 0.5% to each side. The exact rate is read from the chain once the launchpad is live.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 forever: pinned, scrolls sideways -->
+  <section class="pin" id="forever">
+    <div class="stick">
+      <div class="head">
+        <div class="eyebrow"><b>02</b> Forever</div>
+        <h2 class="split">Most launchpads stop paying at graduation. <em>Aura doesn't.</em></h2>
+      </div>
+      <div class="track" id="track">
+        <div class="card panel spot"><span class="n">01 / LAUNCH</span><h3>A coin is born</h3><p>Anyone launches a coin on Aura from their own wallet. The launchpad's split comes with it, and can't be changed per coin.</p><canvas data-anim="birth"></canvas></div>
+        <div class="card panel spot"><span class="n">02 / THE CURVE</span><h3>Every trade pays</h3><p>While it climbs the bonding curve, every buy and sell drops a fee into two vaults: the creator's and Aura's.</p><canvas data-anim="curve"></canvas></div>
+        <div class="card panel spot"><span class="n">03 / GRADUATION</span><h3>The pool is locked</h3><p>At 85 SOL raised it moves to a Raydium pool. Its liquidity is locked for good, half earning for the creator, half for Aura.</p><canvas data-anim="lock"></canvas></div>
+        <div class="card panel spot"><span class="n">04 / FOREVER</span><h3>It never stops</h3><p>Locked liquidity keeps earning pool fees for as long as the coin trades. Aura's share keeps going to $AURA holders.</p><canvas data-anim="forever"></canvas></div>
+      </div>
+      <div class="rail" id="rail"><i></i><b style="left:0"></b><b style="left:33.3%"></b><b style="left:66.6%"></b><b style="left:100%"></b></div>
+    </div>
+  </section>
+
+  <!-- 03 afk -->
+  <section class="band" id="afk">
+    <div class="wrap">
+      <div class="eyebrow rv"><b>03</b> Go afk</div>
+      <h2 class="split">You don't launch. You don't trade. <em>You get paid.</em></h2>
+      <p class="lead rv">Hold $AURA and walk away. Every hour, the holders' half of every launch is sent to every real holder by share. Come back and see what the launches paid you while you were gone.</p>
+      <div class="afk" style="margin-top:46px">
+        <div class="card glow idle rv spot">
+          <span class="chip" id="afkChip"><i></i><span id="afkState">connect to see yours</span></span>
+          <div class="ctr empty" id="afkCtr">— <small>SOL</small></div>
+          <div class="dim" id="afkSub">Paid to your wallet by Aura, read from the chain.</div>
+          <div class="kv" style="margin-top:18px"><span>Your $AURA</span><b id="afkBal">—</b></div>
+          <div class="kv"><span>Your share of every payout</span><b id="afkShare">—</b></div>
+          <div class="kv"><span>Last payout to you</span><b id="afkLast">—</b></div>
+          <div class="bar"><i id="afkBar"></i></div>
+          <button class="btn btn-p" id="afkBtn" style="margin-top:18px">Connect a wallet</button>
+        </div>
+        <div class="card lv rv d1 spot">
+          <canvas id="lvCv"></canvas>
+          <h3>Your aura</h3>
+          <p id="lvTxt">The ring fills with your share of $AURA. The bigger your share, the bigger every hourly payout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 live launches -->
+  <section class="band" id="live">
+    <div class="wrap">
+      <div class="eyebrow rv"><b>04</b> Every launch, live</div>
+      <h2 class="split">Each new coin is another <em>stream.</em></h2>
+      <p class="lead rv">Straight from Raydium's launch index, filtered to Aura's launchpad. Every coin here sends half its fees to holders.</p>
+      <div class="coins" id="coins"><div class="empty"><b>Reading Raydium…</b>The newest coins on Aura appear here.</div></div>
+      <div class="cta rv" style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap"><a class="btn btn-g" href="/coins">All coins <span class="ar">→</span></a><a class="btn btn-p" href="/launch">Launch the next one</a></div>
+    </div>
+  </section>
+
+  <!-- 05 payout ledger -->
+  <section class="band" id="ledger">
+    <div class="wrap">
+      <div class="eyebrow rv"><b>05</b> Payout rounds</div>
+      <h2 class="split">Every payout is <em>on-chain.</em></h2>
+      <p class="lead rv">Each round is a set of plain SOL transfers from Aura's payout wallet, stamped with a memo. Nothing to claim, nothing to trust: open any round on Solscan.</p>
+      <div class="card ledger rv">
+        <div class="lrow h"><span>Round</span><span>Paid</span><span>Holders</span><span>Proof</span></div>
+        <div id="rounds"><div class="lrow"><span class="dim">Reading the chain…</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 compare -->
+  <section class="band" id="compare">
+    <div class="wrap">
+      <div class="eyebrow rv"><b>06</b> Who gets the fees</div>
+      <h2 class="split">Same trades. <em>Different winners.</em></h2>
+      <div class="cmp rv">
+        <div class="crow h"><div></div><div>A typical launchpad</div><div>Aura</div></div>
+        <div class="crow"><div>Fees on the bonding curve</div><div>Kept by the platform</div><div>Half to the creator, half to $AURA holders</div></div>
+        <div class="crow"><div>After graduation</div><div class="no">Usually nothing</div><div>Locked pool fees, split the same way</div></div>
+        <div class="crow"><div>What holders of the platform token earn</div><div class="no">Nothing direct</div><div class="yes">A share of every coin ever launched</div></div>
+        <div class="crow"><div>How you get paid</div><div class="no">You don't</div><div class="yes">SOL sent to your wallet, every hour</div></div>
+        <div class="crow"><div>Can the split change per coin</div><div>Often</div><div class="yes">No. It's set once in the launchpad</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 real holders -->
+  <section class="band" id="real">
+    <div class="wrap grid2">
+      <div>
+        <div class="eyebrow rv"><b>07</b> Real holders</div>
+        <h2 class="split">Paid to people, <em>not pools.</em></h2>
+        <p class="lead rv">Each round takes a fresh snapshot of every $AURA balance. Pools, the bonding curve and other program accounts can't sign, so they're skipped. So is the payout wallet itself. <b>Everyone left is paid by their share.</b></p>
+        <div class="legend rv"><span><i style="background:var(--sky);box-shadow:0 0 8px var(--sky)"></i>real holder, paid</span><span><i style="background:#2a3a58"></i>pool or program, skipped</span></div>
+      </div>
+      <div class="card rv d1"><canvas id="dotsCv"></canvas></div>
+    </div>
+  </section>
+
+  <!-- 08 built on -->
+  <section class="band" id="built">
+    <div class="wrap">
+      <div class="eyebrow rv"><b>08</b> Built on Raydium</div>
+      <h2 class="split">Open rails. <em>Nothing custom</em> holding your money.</h2>
+      <div class="rails">
+        <div class="card rail4 rv spot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6ad3ff" stroke-width="1.6"><path d="M3 19c5-1 7-5 9-9s4-6 9-7"/><circle cx="21" cy="3" r="1.4" fill="#6ad3ff"/></svg></div><h3>LaunchLab</h3><p>Raydium's bonding curve. It holds the curve, the fees and the split, so every coin plays by the same rule.</p><small>launch · curve · fees</small></div>
+        <div class="card rail4 rv d1 spot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6ad3ff" stroke-width="1.6"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg></div><h3>CPMM pools</h3><p>At 85 SOL a coin graduates into a standard Raydium pool, tradable everywhere.</p><small>graduation</small></div>
+        <div class="card rail4 rv d2 spot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6ad3ff" stroke-width="1.6"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Locked liquidity</h3><p>The pool's liquidity is locked for good. The lock keeps earning pool fees: half for the creator, half for Aura.</p><small>the forever part</small></div>
+        <div class="card rail4 rv d3 spot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6ad3ff" stroke-width="1.6"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></div><h3>Jupiter</h3><p>Trades route through Jupiter, on the curve or after graduation, from the same box.</p><small>trading</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 proof -->
+  <section class="band" id="proof">
+    <div class="wrap">
+      <div class="eyebrow rv"><b>09</b> Check it yourself</div>
+      <h2 class="split">Don't trust it. <em>Read it.</em></h2>
+      <p class="lead rv">Every address that matters, in one place. Paste any of them into Solscan.</p>
+      <div class="proof" id="proofs"></div>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="band" id="faq">
+    <div class="wrap">
+      <div class="eyebrow rv"><b>10</b> Asked and answered</div>
+      <h2 class="split">The short <em>answers.</em></h2>
+      <div class="faq rv" id="faqs"></div>
+    </div>
+  </section>
+
+  <section class="closing" id="closing">
+    <canvas id="endCv"></canvas>
+    <div>
+      <div class="word">Aura</div>
+      <p>Launch a coin. Feed the aura.</p>
+      <div class="cta"><a class="btn btn-p" href="/launch">Launch a coin <span class="ar">→</span></a><a class="btn btn-g" href="/rewards">See the rewards</a></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/assets/js/intro.js?v=1"></script>
+<script type="module" src="/assets/js/home.js?v=1"></script>
+</body>
+</html>

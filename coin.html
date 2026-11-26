@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KAIRO AURA</title>
+<meta name="description" content="A coin launched on Aura: its curve, its split and a trade box.">
+<meta name="theme-color" content="#040914">
+<meta property="og:title" content="KAIRO AURA">
+<meta property="og:description" content="A coin launched on Aura: its curve, its split and a trade box.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="/assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="stylesheet" href="/assets/css/a.css?v=1">
+</head>
+<body data-page="coin">
+<!-- header -->
+<div class="prog"></div>
+<canvas id="field"></canvas><div class="grain"></div><div class="cursor"></div>
+<header class="top">
+  <a class="brand" href="/" aria-label="Aura home"><svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><mask id="hm"><rect width="1000" height="1000" fill="#fff"/><rect y="520" width="1000" height="30" fill="#000"/></mask></defs><circle cx="500" cy="500" r="500" fill="#6ad3ff"/><path d="M268 734 L400 734 L500 454 L600 734 L732 734 L534 286 L466 286 Z" fill="#07142e" stroke="#07142e" stroke-width="18" stroke-linejoin="round" mask="url(#hm)"/></svg><b>aura</b></a>
+  <nav class="nav" aria-label="Main"><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/rewards">Rewards</a><a href="/#split">How it works</a><a href="/#proof">Proof</a><a href="/#faq">FAQ</a><a href="/docs">Docs</a></nav>
+  <div class="tr"><a class="btn btn-p btn-s hcta" href="/launch">Launch a coin</a><button class="wbtn" id="wbtn" type="button"><i></i><span class="t">Connect</span></button><button class="menu" type="button" aria-label="Open the menu"><span></span></button></div>
+</header>
+<div class="sheet"><button class="x" type="button" aria-label="Close the menu">×</button><a href="/">Home</a><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/rewards">Rewards</a><a href="/#split">How it works</a><a href="/#proof">Proof</a><a href="/#faq">FAQ</a><a href="/docs">Docs</a></div>
+<!-- /header -->
+<main class="page"><div class="wrap">
+<div class="lay" style="margin-top:0">
+  <div style="display:grid;gap:22px">
+    <div class="card pane rv" id="cHead"><div class="empty" style="border:0"><b>Reading the coin…</b></div></div>
+    <div class="card pane rv d1"><h3>The road to graduation</h3><p class="sub" id="cProgTxt">Read from its LaunchLab pool.</p><div class="bar2"><i id="cProg"></i></div>
+      <div style="margin-top:14px"><div class="kv"><span>Raised</span><b id="cRaised">—</b></div><div class="kv"><span>Price</span><b id="cPrice">—</b></div><div class="kv"><span>Market cap</span><b id="cMcap">—</b></div><div class="kv"><span>Status</span><b id="cStatus">—</b></div></div></div>
+    <div class="card pane rv d2"><h3>Its split</h3><p class="sub">The same for every coin on Aura.</p><div class="kv"><span>Half of its fees</span><b>its creator</b></div><div class="kv"><span>The other half</span><b class="sky">$AURA holders</b></div><div class="kv"><span>After graduation</span><b>locked pool fees, split the same way</b></div>
+      <button class="btn btn-g btn-s hide" id="cClaim" style="margin-top:16px">Claim my creator fees</button><span class="msg" id="cClaimMsg"></span></div>
+  </div>
+  <form class="card glow pane rv d1" id="tf">
+    <h3>Trade</h3><p class="sub">Routed by Jupiter, on the curve or after graduation. Signed in your wallet.</p>
+    <div class="side" id="tSide"><button type="button" class="on" data-s="buy">Buy</button><button type="button" data-s="sell" class="sell">Sell</button></div>
+    <div class="field" style="margin-top:16px"><label for="tAmt" id="tLbl">Spend</label><div class="inp"><input id="tAmt" inputmode="decimal" placeholder="0.0"><span id="tUnit">SOL</span></div></div>
+    <div style="margin-top:10px" class="kv"><span>You get about</span><b id="qOut">—</b></div><div class="kv"><span>Price impact</span><b id="qImp">—</b></div><div class="kv"><span>Your balance</span><b id="tBal">—</b></div>
+    <button class="btn btn-p" id="tGo" type="submit" style="width:100%;margin-top:16px">Connect a wallet</button><div class="msg" id="tMsg" style="margin-top:10px"></div>
+  </form>
+</div>
+</div></main>
+<script type="module" src="/assets/js/app.js?v=1"></script>
+</body>
+</html>

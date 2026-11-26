@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KAIRO AURA</title>
+<meta name="description" content="How Aura works: the split, graduation, payouts, real holders, security and limits.">
+<meta name="theme-color" content="#040914">
+<meta property="og:title" content="KAIRO AURA">
+<meta property="og:description" content="How Aura works: the split, graduation, payouts, real holders, security and limits.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="/assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="stylesheet" href="/assets/css/a.css?v=1">
+</head>
+<body data-page="docs">
+<!-- header -->
+<div class="prog"></div>
+<canvas id="field"></canvas><div class="grain"></div><div class="cursor"></div>
+<header class="top">
+  <a class="brand" href="/" aria-label="Aura home"><svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><mask id="hm"><rect width="1000" height="1000" fill="#fff"/><rect y="520" width="1000" height="30" fill="#000"/></mask></defs><circle cx="500" cy="500" r="500" fill="#6ad3ff"/><path d="M268 734 L400 734 L500 454 L600 734 L732 734 L534 286 L466 286 Z" fill="#07142e" stroke="#07142e" stroke-width="18" stroke-linejoin="round" mask="url(#hm)"/></svg><b>aura</b></a>
+  <nav class="nav" aria-label="Main"><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/rewards">Rewards</a><a href="/#split">How it works</a><a href="/#proof">Proof</a><a href="/#faq">FAQ</a><a href="/docs">Docs</a></nav>
+  <div class="tr"><a class="btn btn-p btn-s hcta" href="/launch">Launch a coin</a><button class="wbtn" id="wbtn" type="button"><i></i><span class="t">Connect</span></button><button class="menu" type="button" aria-label="Open the menu"><span></span></button></div>
+</header>
+<div class="sheet"><button class="x" type="button" aria-label="Close the menu">×</button><a href="/">Home</a><a href="/launch">Launch</a><a href="/coins">Coins</a><a href="/rewards">Rewards</a><a href="/#split">How it works</a><a href="/#proof">Proof</a><a href="/#faq">FAQ</a><a href="/docs">Docs</a></div>
+<!-- /header -->
+<main class="page"><div class="wrap">
+<div class="phead"><div class="eyebrow rv"><b>Docs</b> How it works</div><h1 class="split">Everything Aura does, <em>in order.</em></h1></div>
+<div class="docs">
+  <nav class="toc" id="toc"><a href="#d-what">What Aura is</a><a href="#d-split">The split</a><a href="#d-grad">Graduation</a><a href="#d-pay">Payouts</a><a href="#d-real">Real holders</a><a href="#d-launch">Launching</a><a href="#d-trade">Trading</a><a href="#d-sec">Security</a><a href="#d-limits">Limits</a><a href="#d-op">For the operator</a></nav>
+  <div class="doc">
+    <h2 id="d-what">What Aura is</h2><p>Aura is a launchpad on <b>Raydium LaunchLab</b>. Anyone launches a coin from their own wallet. Every coin launched here carries the same split, written into Aura's launchpad account on Solana: <b>half of its fees go to its creator, half go to Aura</b>, and Aura pays its half to <b>$AURA holders every hour</b>.</p>
+    <h2 id="d-split">The split</h2><p>LaunchLab lets a launchpad set two fees on every curve trade: a platform fee and a creator fee. Aura sets them to the same rate, so the fee on every buy and sell lands half in the creator's vault and half in Aura's. The planned rate is <code>0.5%</code> each. The live rate is read from the chain and shown on every page once the launchpad exists.</p>
+    <h2 id="d-grad">Graduation</h2><p>When a coin raises <b>85 SOL</b> it migrates to a standard Raydium CPMM pool. Its liquidity is <b>locked</b>: nobody can pull it. Raydium mints two fee keys for the lock, one for the creator and one for Aura, so <b>pool fees keep flowing for as long as the coin trades</b>. Aura's share goes to $AURA holders like everything else.</p>
+    <h2 id="d-pay">Payouts</h2><p>Each round, the payout wallet claims what's in Aura's vault, snapshots every $AURA balance and sends SOL to every real holder by share, in transactions of 18 holders each. Every transaction carries the memo <code>aura:payout:&lt;round&gt;</code> and a zero-SOL tag, so anyone can rebuild the full payout history from the chain. Shares below a dust minimum roll into the next round.</p>
+    <h2 id="d-real">Real holders</h2><p>Only wallets that can sign are paid. Liquidity pools, the bonding curve and other program-owned accounts are off the ed25519 curve, so they're skipped. The payout wallet is skipped too. Everyone else is paid pro rata to their balance at the snapshot.</p>
+    <h2 id="d-launch">Launching</h2><p>The launch page builds a LaunchLab create transaction for your wallet with a fresh mint key, Aura's launchpad and your optional first buy (up to 20 SOL). Your wallet signs it; nothing is signed on the server. The coin's metadata lives at a link that includes its name, ticker and image, so it can't be changed later.</p>
+    <h2 id="d-trade">Trading</h2><p>Quotes and swaps come from Jupiter, which routes LaunchLab curve coins and graduated Raydium pools. Your wallet signs every swap.</p>
+    <h2 id="d-sec">Security</h2><p>Aura's server builds transactions for public addresses and relays signed ones. <b>It never holds a private key.</b> The site loads no third-party scripts, sets no cookies and runs no analytics. Every address that matters is listed on the home page under "Check it yourself".</p>
+    <h2 id="d-limits">Limits</h2><p><b>No volume, no fees.</b> Payouts depend on people trading Aura coins. <b>Rounds depend on Aura.</b> The fees sit in Aura's vault on Raydium until the payout wallet claims and sends them. <b>Memecoins are risky</b> and most go to zero. Aura is independent and is not part of Raydium or Jupiter. Nothing here is financial advice.</p>
+    <h2 id="d-op">For the operator</h2><p>The <a class="sky" href="/console">console</a> creates the launchpad, claims the vault and builds payout rounds, all signed in the operator's wallet.</p>
+  </div>
+</div>
+</div></main>
+<script type="module" src="/assets/js/app.js?v=1"></script>
+</body>
+</html>
